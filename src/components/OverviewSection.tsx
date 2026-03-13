@@ -24,7 +24,7 @@ export default function OverviewSection() {
             Autonomous Incident Resolution
           </h2>
           <p className="mt-4 text-lg text-gray-500 max-w-3xl mx-auto leading-relaxed">
-            Today, critical incidents at Philips require senior L3 engineers to
+            Today, critical incidents at Phillips require senior L3 engineers to
             manually triage, investigate, and document root causes — often at 3am.
             What if that entire process could happen autonomously, at machine speed,
             with full audit trails?

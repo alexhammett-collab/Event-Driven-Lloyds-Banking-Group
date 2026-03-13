@@ -95,7 +95,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.25 }}
               className="mt-6 text-lg text-white/70 max-w-lg leading-relaxed"
             >
-              Devin by Cognition plugs directly into Philips&apos;s ServiceNow
+              Devin by Cognition plugs directly into Phillips&apos;s ServiceNow
               workflow — performing autonomous root-cause investigation, pulling
               Splunk signals, documenting findings, recording video evidence,
               and posting to MS&nbsp;Teams — all without human intervention.

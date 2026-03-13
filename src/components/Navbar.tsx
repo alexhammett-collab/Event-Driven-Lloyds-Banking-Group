@@ -33,17 +33,12 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-3">
-            <div className="flex items-center gap-1">
-              <div className="h-8 w-8 rounded-lg bg-philips-blue flex items-center justify-center">
-                <span className="text-white font-bold text-sm">P</span>
-              </div>
-              <span
-                className={`text-lg font-semibold tracking-tight transition-colors ${
-                  scrolled ? "text-philips-dark" : "text-white"
-                }`}
-              >
-                Philips
-              </span>
+            <div className="flex items-center">
+              <img
+                src={scrolled ? "/philips-logo.svg" : "/philips-logo-white.svg"}
+                alt="Phillips"
+                className="h-10 w-auto transition-opacity"
+              />
             </div>
             <span
               className={`text-xs font-medium px-2 py-0.5 rounded-full transition-colors ${

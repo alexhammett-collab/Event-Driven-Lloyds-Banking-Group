@@ -31,7 +31,7 @@ export default function Footer() {
             </h2>
             <p className="mt-6 text-lg text-white/60 max-w-2xl mx-auto leading-relaxed">
               Let us show you how Devin can autonomously handle L3 incident
-              investigation for Philips — reducing MTTR, eliminating toil,
+              investigation for Phillips — reducing MTTR, eliminating toil,
               and providing complete audit coverage.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -61,11 +61,13 @@ export default function Footer() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <div className="h-8 w-8 rounded-lg bg-philips-blue flex items-center justify-center">
-                <span className="text-white font-bold text-sm">P</span>
-              </div>
+              <img
+                src="/philips-logo-white.svg"
+                alt="Phillips"
+                className="h-10 w-auto"
+              />
               <span className="text-white/80 text-sm font-medium">
-                Philips, a Royal Philips company
+                A Royal Phillips company
               </span>
             </div>
             <div className="flex items-center gap-6 text-sm text-white/40">
@@ -85,7 +87,7 @@ export default function Footer() {
           <div className="mt-8 pt-8 border-t border-white/5 text-center">
             <p className="text-xs text-white/20">
               This is a demonstration prototype showcasing the integration concept
-              between Devin AI and Philips&apos;s ServiceNow workflow. All data shown
+              between Devin AI and Phillips&apos;s ServiceNow workflow. All data shown
               is illustrative.
             </p>
           </div>
