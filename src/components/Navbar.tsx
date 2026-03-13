@@ -37,7 +37,7 @@ export default function Navbar() {
               <img
                 src={scrolled ? "/philips-logo.svg" : "/philips-logo-white.svg"}
                 alt="Phillips"
-                className="h-10 w-auto transition-opacity"
+                className="h-12 w-auto transition-opacity"
               />
             </div>
             <span
