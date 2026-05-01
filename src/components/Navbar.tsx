@@ -37,6 +37,9 @@ export default function Navbar() {
               <img
                 src="/lloyds-logo.png"
                 alt="Lloyds Banking Group"
+                width={178}
+                height={100}
+                fetchPriority="high"
                 className={`h-10 w-auto transition-all ${
                   scrolled ? "" : "brightness-0 invert"
                 }`}
@@ -91,13 +94,13 @@ export default function Navbar() {
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-lloyds-blue/10 shadow-xl">
-          <div className="px-6 py-4 space-y-3">
+          <div className="px-6 py-4 space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium text-lloyds-slate hover:text-lloyds-blue transition-colors py-2"
+                className="block text-sm font-medium text-lloyds-slate hover:text-lloyds-blue hover:bg-lloyds-light/50 transition-colors py-3 px-3 rounded-lg min-h-[44px] flex items-center"
               >
                 {link.label}
               </a>

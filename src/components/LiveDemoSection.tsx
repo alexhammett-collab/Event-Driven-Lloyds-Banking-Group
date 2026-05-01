@@ -884,7 +884,7 @@ export default function LiveDemoSection() {
   const Panel = started ? PANELS[STEPS[step].id] : null;
 
   return (
-    <section id="demo" className="relative py-28 bg-lloyds-navy overflow-hidden">
+    <section id="demo" className="relative py-16 sm:py-28 bg-lloyds-navy overflow-hidden">
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{

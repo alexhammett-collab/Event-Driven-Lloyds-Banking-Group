@@ -152,7 +152,7 @@ const integrations = [
 
 export default function IntegrationSection() {
   return (
-    <section id="integration" className="relative py-28 bg-white">
+    <section id="integration" className="relative py-16 sm:py-28 bg-white">
       <div className="mesh-gradient absolute inset-0 pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
@@ -186,7 +186,7 @@ export default function IntegrationSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.15, duration: 0.6 }}
-              className="rounded-2xl bg-white border border-gray-100 shadow-lg shadow-gray-100/50 p-6 hover:shadow-xl transition-all duration-300"
+              className="rounded-xl sm:rounded-2xl bg-white border border-gray-100 shadow-lg shadow-gray-100/50 p-4 sm:p-6 hover:shadow-xl transition-all duration-300"
             >
               <div className="flex items-center gap-3 mb-4">
                 <div

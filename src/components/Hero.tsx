@@ -24,9 +24,9 @@ const floatingIcons = [
 export default function Hero() {
   return (
     <section className="relative min-h-screen hero-gradient overflow-hidden">
-      {/* Animated background particles */}
+      {/* Animated background particles — reduced on mobile for performance */}
       <div className="absolute inset-0 overflow-hidden">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(12)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute rounded-full bg-white/5"
@@ -59,8 +59,8 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8 pt-32 pb-20">
-        <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[80vh]">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-16 sm:pb-20">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center min-h-[60vh] sm:min-h-[80vh]">
           {/* Left: Text */}
           <div>
             <motion.div
@@ -124,7 +124,7 @@ export default function Hero() {
 
           </div>
 
-          {/* Right: Animated flow icons */}
+          {/* Right: Animated flow icons — full on desktop, compact row on mobile */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -210,6 +210,24 @@ export default function Hero() {
                 );
               })}
             </div>
+          </motion.div>
+
+          {/* Mobile: compact icon row */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="flex lg:hidden flex-wrap justify-center gap-3 mt-4"
+          >
+            {floatingIcons.map((item) => (
+              <div
+                key={item.label}
+                className="flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5"
+              >
+                <item.icon size={14} className={item.color} />
+                <span className="text-[11px] text-white/70 font-medium">{item.label}</span>
+              </div>
+            ))}
           </motion.div>
         </div>
       </div>

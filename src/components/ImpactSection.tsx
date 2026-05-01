@@ -37,7 +37,7 @@ const benefits = [
 
 export default function ImpactSection() {
   return (
-    <section id="impact" className="relative py-28 bg-gray-50">
+    <section id="impact" className="relative py-16 sm:py-28 bg-gray-50">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Benefits grid */}
         <div className="grid md:grid-cols-2 gap-8">
@@ -48,7 +48,7 @@ export default function ImpactSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1, duration: 0.5 }}
-              className="flex gap-5 items-start rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-lg transition-all duration-300"
+              className="flex gap-4 sm:gap-5 items-start rounded-xl sm:rounded-2xl bg-white border border-gray-100 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-all duration-300"
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-lloyds-blue to-lloyds-accent flex items-center justify-center flex-shrink-0">
                 <b.icon size={22} className="text-white" />

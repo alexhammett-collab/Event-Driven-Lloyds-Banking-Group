@@ -107,7 +107,7 @@ const steps = [
 
 export default function WorkflowSection() {
   return (
-    <section id="workflow" className="relative py-28 bg-white">
+    <section id="workflow" className="relative py-16 sm:py-28 bg-white">
       <div className="mesh-gradient absolute inset-0 pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
@@ -136,7 +136,7 @@ export default function WorkflowSection() {
         {/* Steps */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-6 lg:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-lloyds-blue/20 via-devin-purple/20 to-lloyds-teal/20 lg:-translate-x-px" />
+          <div className="absolute left-4 sm:left-6 lg:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-lloyds-blue/20 via-devin-purple/20 to-lloyds-teal/20 lg:-translate-x-px" />
 
           {steps.map((step, idx) => {
             const isLeft = idx % 2 === 0;
@@ -153,22 +153,23 @@ export default function WorkflowSection() {
                 }`}
               >
                 {/* Timeline dot */}
-                <div className="absolute left-6 lg:left-1/2 -translate-x-1/2 z-10">
+                <div className="absolute left-4 sm:left-6 lg:left-1/2 -translate-x-1/2 z-10">
                   <div
-                    className={`w-12 h-12 rounded-full ${step.color} flex items-center justify-center shadow-lg`}
+                    className={`w-8 h-8 sm:w-12 sm:h-12 rounded-full ${step.color} flex items-center justify-center shadow-lg`}
                   >
-                    <step.icon size={20} className="text-white" />
+                    <step.icon size={16} className="text-white sm:hidden" />
+                    <step.icon size={20} className="text-white hidden sm:block" />
                   </div>
                 </div>
 
                 {/* Card */}
                 <div
-                  className={`ml-16 lg:ml-0 lg:w-[calc(50%-3rem)] ${
+                  className={`ml-12 sm:ml-16 lg:ml-0 lg:w-[calc(50%-3rem)] ${
                     isLeft ? "lg:pr-6" : "lg:pl-6"
                   }`}
                 >
                   <div
-                    className={`glass-card rounded-2xl p-6 hover:shadow-xl transition-all duration-300 border ${step.borderColor}`}
+                    className={`glass-card rounded-xl sm:rounded-2xl p-4 sm:p-6 hover:shadow-xl transition-all duration-300 border ${step.borderColor}`}
                   >
                     <div className="flex items-center gap-3 mb-3">
                       <span className="text-xs font-bold text-white bg-lloyds-slate rounded-full px-2.5 py-0.5">

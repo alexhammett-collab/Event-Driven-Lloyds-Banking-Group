@@ -81,7 +81,7 @@ const capabilities = [
 
 export default function CapabilitiesSection() {
   return (
-    <section id="capabilities" className="relative py-28 bg-gray-50">
+    <section id="capabilities" className="relative py-16 sm:py-28 bg-gray-50">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -114,7 +114,7 @@ export default function CapabilitiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}
               transition={{ delay: idx * 0.08, duration: 0.5 }}
-              className={`group relative rounded-2xl ${cap.bgColor} border border-gray-100 p-6 hover:shadow-xl hover:shadow-lloyds-blue/5 hover:-translate-y-1 transition-all duration-300`}
+              className={`group relative rounded-xl sm:rounded-2xl ${cap.bgColor} border border-gray-100 p-4 sm:p-6 hover:shadow-xl hover:shadow-lloyds-blue/5 hover:-translate-y-1 transition-all duration-300`}
             >
               <div
                 className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cap.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}

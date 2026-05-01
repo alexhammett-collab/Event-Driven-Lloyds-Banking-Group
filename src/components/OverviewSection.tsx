@@ -5,7 +5,7 @@ import { Bot, Workflow, Sparkles } from "lucide-react";
 
 export default function OverviewSection() {
   return (
-    <section id="overview" className="relative py-28 bg-white">
+    <section id="overview" className="relative py-16 sm:py-28 bg-white">
       <div className="mesh-gradient absolute inset-0 pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <motion.div
@@ -38,7 +38,7 @@ export default function OverviewSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0 }}
-            className="rounded-2xl border border-red-100 bg-red-50/50 p-8"
+            className="rounded-xl sm:rounded-2xl border border-red-100 bg-red-50/50 p-5 sm:p-8"
           >
             <div className="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center mb-5">
               <span className="text-2xl">⚠️</span>
@@ -70,7 +70,7 @@ export default function OverviewSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="rounded-2xl border border-lloyds-blue/20 bg-lloyds-light/50 p-8"
+            className="rounded-xl sm:rounded-2xl border border-lloyds-blue/20 bg-lloyds-light/50 p-5 sm:p-8"
           >
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-lloyds-blue to-lloyds-accent flex items-center justify-center mb-5">
               <Bot size={22} className="text-white" />
@@ -102,7 +102,7 @@ export default function OverviewSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="rounded-2xl border border-lloyds-teal/20 bg-lloyds-teal/5 p-8"
+            className="rounded-xl sm:rounded-2xl border border-lloyds-teal/20 bg-lloyds-teal/5 p-5 sm:p-8"
           >
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-lloyds-teal to-emerald-600 flex items-center justify-center mb-5">
               <Workflow size={22} className="text-white" />
