@@ -24,7 +24,7 @@ const steps = [
     platform: "ServiceNow",
     description:
       "A P1/P2 incident is raised in ServiceNow. An automated workflow rule triggers Devin via API, passing the incident ID, severity, affected service, and initial description.",
-    detail: "INC0041892 — IntelliVue telemetry ingestion failure across EMEA region",
+    detail: "INC0041892 — PaymentHub transaction processing failure across UK region",
   },
   {
     id: 2,
@@ -95,8 +95,8 @@ const steps = [
   {
     id: 8,
     icon: CheckCircle2,
-    color: "bg-philips-teal",
-    borderColor: "border-philips-teal/30",
+    color: "bg-lloyds-teal",
+    borderColor: "border-lloyds-teal/30",
     label: "Trigger Follow-Up Actions",
     platform: "Devin → ServiceNow Orchestration",
     description:
@@ -118,13 +118,13 @@ export default function WorkflowSection() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-philips-light px-4 py-1.5 mb-4">
-            <Zap size={14} className="text-philips-blue" />
-            <span className="text-sm font-medium text-philips-blue">
+          <div className="inline-flex items-center gap-2 rounded-full bg-lloyds-light px-4 py-1.5 mb-4">
+            <Zap size={14} className="text-lloyds-blue" />
+            <span className="text-sm font-medium text-lloyds-blue">
               End-to-End Workflow
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-philips-navy tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-lloyds-navy tracking-tight">
             How It Works
           </h2>
           <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
@@ -136,7 +136,7 @@ export default function WorkflowSection() {
         {/* Steps */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-6 lg:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-philips-blue/20 via-devin-purple/20 to-philips-teal/20 lg:-translate-x-px" />
+          <div className="absolute left-6 lg:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-lloyds-blue/20 via-devin-purple/20 to-lloyds-teal/20 lg:-translate-x-px" />
 
           {steps.map((step, idx) => {
             const isLeft = idx % 2 === 0;
@@ -171,14 +171,14 @@ export default function WorkflowSection() {
                     className={`glass-card rounded-2xl p-6 hover:shadow-xl transition-all duration-300 border ${step.borderColor}`}
                   >
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="text-xs font-bold text-white bg-philips-slate rounded-full px-2.5 py-0.5">
+                      <span className="text-xs font-bold text-white bg-lloyds-slate rounded-full px-2.5 py-0.5">
                         Step {step.id}
                       </span>
                       <span className="text-xs font-medium text-gray-400">
                         {step.platform}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-philips-navy mb-2">
+                    <h3 className="text-lg font-bold text-lloyds-navy mb-2">
                       {step.label}
                     </h3>
                     <p className="text-sm text-gray-600 leading-relaxed mb-4">
@@ -213,8 +213,8 @@ export default function WorkflowSection() {
             className="flex justify-center mt-8"
           >
             <div className="flex flex-col items-center gap-2">
-              <ArrowDown size={24} className="text-philips-teal animate-bounce" />
-              <span className="text-sm font-semibold text-philips-teal">
+              <ArrowDown size={24} className="text-lloyds-teal animate-bounce" />
+              <span className="text-sm font-semibold text-lloyds-teal">
                 Incident Resolved — Zero Human Intervention
               </span>
             </div>

@@ -50,11 +50,11 @@ export default function ImpactSection() {
               transition={{ delay: 0.1, duration: 0.5 }}
               className="flex gap-5 items-start rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-lg transition-all duration-300"
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-philips-blue to-philips-accent flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-lloyds-blue to-lloyds-accent flex items-center justify-center flex-shrink-0">
                 <b.icon size={22} className="text-white" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-philips-navy mb-1">
+                <h3 className="text-base font-bold text-lloyds-navy mb-1">
                   {b.title}
                 </h3>
                 <p className="text-sm text-gray-500 leading-relaxed">

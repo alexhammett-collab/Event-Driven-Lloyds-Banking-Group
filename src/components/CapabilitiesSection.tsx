@@ -34,16 +34,16 @@ const capabilities = [
     title: "Code & Deploy Correlation",
     description:
       "Automatically inspects recent Git commits, deployment histories, and config changes to determine if the incident was triggered by a code or infrastructure change.",
-    color: "from-philips-blue to-philips-accent",
-    bgColor: "bg-philips-blue/5",
+    color: "from-lloyds-blue to-lloyds-accent",
+    bgColor: "bg-lloyds-blue/5",
   },
   {
     icon: Terminal,
     title: "Live System Inspection",
     description:
       "Devin can SSH into systems, run diagnostic commands, check service health, review container states, and inspect database connections — just like an L3 engineer.",
-    color: "from-philips-teal to-emerald-600",
-    bgColor: "bg-philips-teal/5",
+    color: "from-lloyds-teal to-emerald-600",
+    bgColor: "bg-lloyds-teal/5",
   },
   {
     icon: BarChart3,
@@ -66,16 +66,16 @@ const capabilities = [
     title: "Full Audit Trail",
     description:
       "Every action Devin takes is logged and recorded on video. The entire investigation is auditable, replayable, and can be reviewed by senior engineers or compliance teams.",
-    color: "from-philips-blue to-devin-purple",
-    bgColor: "bg-philips-blue/5",
+    color: "from-lloyds-blue to-devin-purple",
+    bgColor: "bg-lloyds-blue/5",
   },
   {
     icon: Clock,
     title: "24/7 Instant Response",
     description:
       "No waiting for on-call engineers to wake up. Devin starts investigating within seconds of the ServiceNow trigger, dramatically reducing Mean Time to Resolution (MTTR).",
-    color: "from-philips-accent to-philips-teal",
-    bgColor: "bg-philips-accent/5",
+    color: "from-lloyds-accent to-lloyds-teal",
+    bgColor: "bg-lloyds-accent/5",
   },
 ];
 
@@ -96,7 +96,7 @@ export default function CapabilitiesSection() {
               Devin&apos;s Capabilities
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-philips-navy tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-lloyds-navy tracking-tight">
             L3 Investigation Power
           </h2>
           <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
@@ -114,14 +114,14 @@ export default function CapabilitiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}
               transition={{ delay: idx * 0.08, duration: 0.5 }}
-              className={`group relative rounded-2xl ${cap.bgColor} border border-gray-100 p-6 hover:shadow-xl hover:shadow-philips-blue/5 hover:-translate-y-1 transition-all duration-300`}
+              className={`group relative rounded-2xl ${cap.bgColor} border border-gray-100 p-6 hover:shadow-xl hover:shadow-lloyds-blue/5 hover:-translate-y-1 transition-all duration-300`}
             >
               <div
                 className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cap.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}
               >
                 <cap.icon size={22} className="text-white" />
               </div>
-              <h3 className="text-base font-bold text-philips-navy mb-2">
+              <h3 className="text-base font-bold text-lloyds-navy mb-2">
                 {cap.title}
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed">

@@ -41,7 +41,7 @@ const integrations = [
           <div className="border-t border-gray-700 pt-1.5 mt-2">
             <span className="text-gray-500">Work Note:</span>
             <div className="text-amber-300 mt-1 leading-relaxed break-words">
-              Root cause: EMEA IntelliVue telemetry failure caused by misconfigured connection pool limit in deploy v2.14.3. Splunk error spike at 14:32 UTC correlates with deploy. Remediation: rollback to v2.14.2 or hotfix PR #4721.
+              Root cause: UK PaymentHub transaction processing failure caused by misconfigured connection pool limit in deploy v2.14.3. Splunk error spike at 14:32 UTC correlates with deploy. Remediation: rollback to v2.14.2 or hotfix PR #4721.
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@ const integrations = [
           <span className="text-gray-500 ml-2 text-[10px]">Splunk — Query Results</span>
         </div>
         <div className="font-mono space-y-1">
-          <div className="text-blue-400 truncate">_sourceCategory=prod/intellivue-telemetry/eu-west-1</div>
+          <div className="text-blue-400 truncate">_sourceCategory=prod/payments-gateway/uk-south-1</div>
           <div className="text-gray-500">| where status_code &gt;= 500</div>
           <div className="text-gray-500">| timeslice 5m | count by _timeslice</div>
           <div className="border-t border-gray-700 pt-2 mt-2 space-y-1">
@@ -115,7 +115,7 @@ const integrations = [
           <span className="text-white/80 font-medium">#incident-p1-alerts</span>
         </div>
         <div className="flex gap-3">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-devin-purple to-philips-accent flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-devin-purple to-lloyds-accent flex items-center justify-center flex-shrink-0">
             <span className="text-white text-[10px] font-bold">D</span>
           </div>
           <div className="flex-1">
@@ -127,7 +127,7 @@ const integrations = [
               <div className="text-white/90 leading-relaxed">
                 <div className="font-semibold text-devin-purple mb-1">🔍 INC0041892 — RCA Complete</div>
                 <div className="text-white/70">
-                  Root cause: connection pool exhaustion in IntelliVue EMEA telemetry service following deploy v2.14.3.<br />
+                  Root cause: connection pool exhaustion in PaymentHub UK payment service following deploy v2.14.3.<br />
                   <span className="text-white/50">MTTR: 4m 32s • Confidence: High</span>
                 </div>
               </div>
@@ -162,13 +162,13 @@ export default function IntegrationSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-philips-light px-4 py-1.5 mb-4">
-            <ArrowRightLeft size={14} className="text-philips-blue" />
-            <span className="text-sm font-medium text-philips-blue">
+          <div className="inline-flex items-center gap-2 rounded-full bg-lloyds-light px-4 py-1.5 mb-4">
+            <ArrowRightLeft size={14} className="text-lloyds-blue" />
+            <span className="text-sm font-medium text-lloyds-blue">
               Platform Integrations
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-philips-navy tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-lloyds-navy tracking-tight">
             Seamless Integration
           </h2>
           <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
@@ -195,7 +195,7 @@ export default function IntegrationSection() {
                   <integ.icon size={18} className="text-white" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-philips-navy">
+                  <h3 className="text-lg font-bold text-lloyds-navy">
                     {integ.name}
                   </h3>
                 </div>
@@ -204,7 +204,7 @@ export default function IntegrationSection() {
               <ul className="space-y-2 mb-2">
                 {integ.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm text-gray-600">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-philips-accent flex-shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lloyds-accent flex-shrink-0" />
                     {f}
                   </li>
                 ))}
@@ -220,7 +220,7 @@ export default function IntegrationSection() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 rounded-2xl bg-gradient-to-r from-philips-navy to-philips-dark p-5 sm:p-8 lg:p-12"
+          className="mt-16 rounded-2xl bg-gradient-to-r from-lloyds-navy to-lloyds-dark p-5 sm:p-8 lg:p-12"
         >
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
@@ -247,7 +247,7 @@ export default function IntegrationSection() {
                   { icon: Bell, label: "Linked in Teams" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-2">
-                    <item.icon size={16} className="text-philips-accent" />
+                    <item.icon size={16} className="text-lloyds-accent" />
                     <span className="text-sm text-white/70">{item.label}</span>
                   </div>
                 ))}
@@ -263,7 +263,7 @@ export default function IntegrationSection() {
                 <div className="p-3 sm:p-4 font-mono text-[10px] sm:text-xs space-y-2 overflow-x-auto">
                   <div className="text-green-400">$ devin investigate INC0041892</div>
                   <div className="text-white/50">→ Loading incident context...</div>
-                  <div className="text-white/50">→ Querying Splunk logs (eu-west-1)...</div>
+                  <div className="text-white/50">→ Querying Splunk logs (uk-south-1)...</div>
                   <div className="text-yellow-400">→ Anomaly detected: error spike @ 14:32 UTC</div>
                   <div className="text-white/50">→ Checking deploy history...</div>
                   <div className="text-yellow-400">→ Deploy v2.14.3 @ 14:28 UTC — correlation: HIGH</div>

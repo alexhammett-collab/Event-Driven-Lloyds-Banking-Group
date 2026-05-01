@@ -14,17 +14,17 @@ export default function OverviewSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-philips-light px-4 py-1.5 mb-4">
-            <Sparkles size={14} className="text-philips-blue" />
-            <span className="text-sm font-medium text-philips-blue">
+          <div className="inline-flex items-center gap-2 rounded-full bg-lloyds-light px-4 py-1.5 mb-4">
+            <Sparkles size={14} className="text-lloyds-blue" />
+            <span className="text-sm font-medium text-lloyds-blue">
               The Vision
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-philips-navy tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-lloyds-navy tracking-tight">
             Autonomous Incident Resolution
           </h2>
           <p className="mt-4 text-lg text-gray-500 max-w-3xl mx-auto leading-relaxed">
-            Today, critical incidents at Phillips require senior L3 engineers to
+            Today, critical incidents at Lloyds Banking Group require senior L3 engineers to
             manually triage, investigate, and document root causes — often at 3am.
             What if that entire process could happen autonomously, at machine speed,
             with full audit trails?
@@ -43,7 +43,7 @@ export default function OverviewSection() {
             <div className="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center mb-5">
               <span className="text-2xl">⚠️</span>
             </div>
-            <h3 className="text-xl font-bold text-philips-navy mb-3">The Challenge</h3>
+            <h3 className="text-xl font-bold text-lloyds-navy mb-3">The Challenge</h3>
             <ul className="space-y-3 text-sm text-gray-600 leading-relaxed">
               <li className="flex items-start gap-2">
                 <span className="mt-1 w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0" />
@@ -70,27 +70,27 @@ export default function OverviewSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="rounded-2xl border border-philips-blue/20 bg-philips-light/50 p-8"
+            className="rounded-2xl border border-lloyds-blue/20 bg-lloyds-light/50 p-8"
           >
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-philips-blue to-philips-accent flex items-center justify-center mb-5">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-lloyds-blue to-lloyds-accent flex items-center justify-center mb-5">
               <Bot size={22} className="text-white" />
             </div>
-            <h3 className="text-xl font-bold text-philips-navy mb-3">The Solution</h3>
+            <h3 className="text-xl font-bold text-lloyds-navy mb-3">The Solution</h3>
             <ul className="space-y-3 text-sm text-gray-600 leading-relaxed">
               <li className="flex items-start gap-2">
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-philips-blue flex-shrink-0" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-lloyds-blue flex-shrink-0" />
                 Devin is triggered automatically by ServiceNow incidents
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-philips-blue flex-shrink-0" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-lloyds-blue flex-shrink-0" />
                 Performs full L3 investigation autonomously — logs, code, config
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-philips-blue flex-shrink-0" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-lloyds-blue flex-shrink-0" />
                 Correlates signals from Splunk for evidence-backed conclusions
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-philips-blue flex-shrink-0" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-lloyds-blue flex-shrink-0" />
                 Documents everything in ServiceNow, records video, notifies Teams
               </li>
             </ul>
@@ -102,27 +102,27 @@ export default function OverviewSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="rounded-2xl border border-philips-teal/20 bg-philips-teal/5 p-8"
+            className="rounded-2xl border border-lloyds-teal/20 bg-lloyds-teal/5 p-8"
           >
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-philips-teal to-emerald-600 flex items-center justify-center mb-5">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-lloyds-teal to-emerald-600 flex items-center justify-center mb-5">
               <Workflow size={22} className="text-white" />
             </div>
-            <h3 className="text-xl font-bold text-philips-navy mb-3">The Outcome</h3>
+            <h3 className="text-xl font-bold text-lloyds-navy mb-3">The Outcome</h3>
             <ul className="space-y-3 text-sm text-gray-600 leading-relaxed">
               <li className="flex items-start gap-2">
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-philips-teal flex-shrink-0" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-lloyds-teal flex-shrink-0" />
                 MTTR drops from hours to minutes — 24/7 coverage
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-philips-teal flex-shrink-0" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-lloyds-teal flex-shrink-0" />
                 100% of investigations are documented and auditable
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-philips-teal flex-shrink-0" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-lloyds-teal flex-shrink-0" />
                 Senior engineers reclaim 90%+ of triage hours
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-philips-teal flex-shrink-0" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-lloyds-teal flex-shrink-0" />
                 ServiceNow can trigger automated remediation from Devin&apos;s output
               </li>
             </ul>

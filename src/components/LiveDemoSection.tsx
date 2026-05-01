@@ -42,7 +42,7 @@ const STEPS = [
   { id: "devin-ui-investigate", label: "Devin Opens App UI", icon: Monitor, color: "bg-devin-purple" },
   { id: "sumo-query", label: "Splunk Signals", icon: BarChart3, color: "bg-sumo-orange" },
   { id: "snow-update", label: "ServiceNow Updated", icon: FileText, color: "bg-snow-green" },
-  { id: "devin-ui-verify", label: "Devin Verifies UI", icon: Globe, color: "bg-philips-teal" },
+  { id: "devin-ui-verify", label: "Devin Verifies UI", icon: Globe, color: "bg-lloyds-teal" },
   { id: "devin-recording", label: "Video Recorded", icon: Video, color: "bg-red-500" },
   { id: "teams-post", label: "Teams Notified", icon: MessageSquare, color: "bg-teams-purple" },
 ];
@@ -104,7 +104,7 @@ function SNOWIncidentForm() {
           <div className="w-3 h-3 rounded-full bg-green-500" />
         </div>
         <div className="flex-1 bg-[#1a2b2d] rounded px-3 py-1 text-xs text-gray-300 font-mono truncate">
-          philips.service-now.com/incident.do?sys_id=INC0041892
+          lloyds.service-now.com/incident.do?sys_id=INC0041892
         </div>
       </div>
       <div className="bg-[#32474a] px-4 py-1.5 flex items-center gap-4 text-xs text-white/70 overflow-x-auto">
@@ -126,21 +126,21 @@ function SNOWIncidentForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <Field icon={<Tag size={12} className="text-gray-400" />} label="Number" value="INC0041892" />
           <Field icon={<AlertTriangle size={12} className="text-gray-400" />} label="Priority" value="1 — Critical" bold red />
-          <Field icon={<Layers size={12} className="text-gray-400" />} label="Category" value="Application — Telemetry Ingestion" />
+          <Field icon={<Layers size={12} className="text-gray-400" />} label="Category" value="Application — Payment Processing" />
           <Field icon={<Clock size={12} className="text-gray-400" />} label="SLA" value="Response: 15m / Resolve: 4h" />
           <Field icon={<Bot size={12} className="text-devin-purple" />} label="Assigned To" value="Devin AI (Automated)" purple />
-          <Field icon={<Layers size={12} className="text-gray-400" />} label="Config Item" value="IntelliVue — EMEA Telemetry Service" />
+          <Field icon={<Layers size={12} className="text-gray-400" />} label="Config Item" value="Payment Gateway — UK Payments Service" />
         </div>
         <div className="border-t pt-3 mt-3">
           <label className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold mb-1 block">Short Description</label>
           <div className="bg-gray-50 rounded border px-3 py-2 text-sm text-gray-800">
-            IntelliVue telemetry ingestion failure across EMEA region — all patient monitor data streaming operations failing with connection timeout errors
+            Payment gateway processing failure across UK region — all transaction processing operations failing with connection timeout errors
           </div>
         </div>
         <div>
           <label className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold mb-1 block">Description</label>
           <div className="bg-gray-50 rounded border px-3 py-2 text-gray-700 leading-relaxed">
-            Multiple hospitals reporting inability to stream patient monitor data. Error logs indicate connection pool exhaustion on EU-WEST-1 IntelliVue telemetry service cluster. Impacting approximately 2,400 connected patient monitors. First reported by hospital ICU staff at 14:25 UTC. Monitoring alerts triggered at 14:28 UTC.
+            Multiple branches reporting inability to process payment transactions. Error logs indicate connection pool exhaustion on UK-SOUTH-1 payment gateway service cluster. Impacting approximately 2,400 active payment channels. First reported by branch operations teams at 14:25 UTC. Monitoring alerts triggered at 14:28 UTC.
           </div>
         </div>
         <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 flex items-start gap-3">
@@ -177,9 +177,9 @@ const DEVIN_LINES: { text: string; color: string }[] = [
   { text: "$ devin investigate --incident INC0041892 --priority P1", color: "text-green-400 font-semibold" },
   { text: "", color: "" },
   { text: "Loading incident context from ServiceNow...", color: "text-blue-400" },
-  { text: "   Incident: IntelliVue telemetry ingestion failure — EMEA region", color: "text-gray-300" },
+  { text: "   Incident: PaymentHub payment processing failure — UK region", color: "text-gray-300" },
   { text: "   Priority: P1 Critical | SLA: 4h resolve", color: "text-gray-300" },
-  { text: "   CI: intellivue-telemetry-sync-eu-west-1", color: "text-gray-300" },
+  { text: "   CI: payments-gateway-sync-uk-south-1", color: "text-gray-300" },
   { text: "", color: "" },
   { text: "Planning investigation strategy...", color: "text-blue-400 font-semibold" },
   { text: "   → Phase 1: Recent deployment analysis", color: "text-blue-300" },
@@ -195,18 +195,18 @@ const DEVIN_LINES: { text: string; color: string }[] = [
   { text: "   └── v2.14.3  2025-01-15 14:28 UTC  ⚠ CORRELATES WITH INCIDENT", color: "text-yellow-400" },
   { text: "", color: "" },
   { text: "   Inspecting v2.14.3 changelog (PR #4718, #4719, #4721)...", color: "text-gray-300" },
-  { text: '   PR #4721: "Optimize connection pool for EU region"', color: "text-gray-300" },
+  { text: '   PR #4721: "Optimize connection pool for UK region"', color: "text-gray-300" },
   { text: "   ⚠ Changed: max_pool_size: 50 → 5 (SUSPICIOUS)", color: "text-yellow-400" },
   { text: "", color: "" },
   { text: "Phase 2: Querying Splunk...", color: "text-blue-400 font-semibold" },
-  { text: "   → _sourceCategory=prod/intellivue-telemetry/eu-west-1", color: "text-blue-300" },
+  { text: "   → _sourceCategory=prod/payments-gateway/uk-south-1", color: "text-blue-300" },
   { text: "   → Timerange: 14:00–14:45 UTC", color: "text-blue-300" },
   { text: "   → 891 errors detected at peak (14:40 UTC)", color: "text-yellow-400" },
   { text: '   → Error: "ConnectionPoolExhausted: max connections (5) reached"', color: "text-red-400" },
   { text: "   → Latency spike: 45ms → 12,400ms at 14:32 UTC", color: "text-yellow-400" },
   { text: "", color: "" },
   { text: "Phase 3: Config audit...", color: "text-blue-400 font-semibold" },
-  { text: "   Checking kubernetes config for intellivue-telemetry-sync...", color: "text-gray-300" },
+  { text: "   Checking kubernetes config for payments-gateway-sync...", color: "text-gray-300" },
   { text: "   Pod replicas: 6 (expected: 6) ✓", color: "text-gray-400" },
   { text: "   Memory allocation: 4Gi (expected: 4Gi) ✓", color: "text-gray-400" },
   { text: "   Connection pool max: 5 (expected: 50) ✗ MISMATCH", color: "text-red-400" },
@@ -215,7 +215,7 @@ const DEVIN_LINES: { text: string; color: string }[] = [
   { text: "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", color: "text-amber-400" },
   { text: "   Deploy v2.14.3 (PR #4721) reduced connection pool", color: "text-gray-300" },
   { text: "   max_pool_size from 50 to 5 — a typo in config.", color: "text-gray-300" },
-  { text: "   Under normal EU load (~40 concurrent connections),", color: "text-gray-300" },
+  { text: "   Under normal UK load (~40 concurrent connections),", color: "text-gray-300" },
   { text: "   this caused immediate pool exhaustion and cascading", color: "text-gray-300" },
   { text: "   timeout failures across all sync operations.", color: "text-gray-300" },
   { text: "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", color: "text-amber-400" },
@@ -272,12 +272,12 @@ function DevinDesktopInvestigate() {
   }, []);
 
   const TRIAL_ROWS = [
-    { id: "CT-EU-0847", site: "Berlin Charité", status: "SYNC FAILED", time: "14:35 UTC", error: "ConnectionPoolExhausted" },
-    { id: "CT-EU-1203", site: "Paris Hôpital Necker", status: "SYNC FAILED", time: "14:34 UTC", error: "ConnectionPoolExhausted" },
-    { id: "CT-EU-0519", site: "London Royal Free", status: "SYNC FAILED", time: "14:33 UTC", error: "Timeout after 30000ms" },
-    { id: "CT-EU-0982", site: "Amsterdam UMC", status: "SYNC FAILED", time: "14:33 UTC", error: "ConnectionPoolExhausted" },
-    { id: "CT-EU-0661", site: "Madrid La Paz", status: "SYNC FAILED", time: "14:32 UTC", error: "Timeout after 30000ms" },
-    { id: "CT-EU-0314", site: "Milano San Raffaele", status: "PENDING", time: "14:31 UTC", error: "Queue full" },
+    { id: "PG-UK-0847", site: "London Canary Wharf", status: "SYNC FAILED", time: "14:35 UTC", error: "ConnectionPoolExhausted" },
+    { id: "PG-UK-1203", site: "Edinburgh HQ", status: "SYNC FAILED", time: "14:34 UTC", error: "ConnectionPoolExhausted" },
+    { id: "PG-UK-0519", site: "Bristol Temple Quay", status: "SYNC FAILED", time: "14:33 UTC", error: "Timeout after 30000ms" },
+    { id: "PG-UK-0982", site: "Manchester Spinningfields", status: "SYNC FAILED", time: "14:33 UTC", error: "ConnectionPoolExhausted" },
+    { id: "PG-UK-0661", site: "Birmingham Colmore Row", status: "SYNC FAILED", time: "14:32 UTC", error: "Timeout after 30000ms" },
+    { id: "PG-UK-0314", site: "Leeds City Square", status: "PENDING", time: "14:31 UTC", error: "Queue full" },
   ];
 
   return (
@@ -305,7 +305,7 @@ function DevinDesktopInvestigate() {
           </div>
           <div className="flex-1 bg-white rounded px-3 py-1 text-[10px] sm:text-xs text-gray-500 font-mono border flex items-center gap-2">
             <Shield size={10} className="text-green-600 flex-shrink-0" />
-            <span className="truncate">https://intellivue-telemetry.philips.com/admin/sync-dashboard</span>
+            <span className="truncate">https://payments-gateway.lloyds.com/admin/sync-dashboard</span>
           </div>
           <RefreshCw size={12} className="text-gray-400" />
         </div>
@@ -317,14 +317,14 @@ function DevinDesktopInvestigate() {
               <Database size={14} className="text-white" />
             </div>
             <div>
-              <div className="text-white text-xs font-bold">IntelliVue</div>
-              <div className="text-white/50 text-[9px]">Telemetry Dashboard</div>
+              <div className="text-white text-xs font-bold">PaymentHub</div>
+              <div className="text-white/50 text-[9px]">Payments Dashboard</div>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-red-500/20 border border-red-500/40">
               <WifiOff size={10} className="text-red-400" />
-              <span className="text-[9px] text-red-300 font-semibold">EU-WEST-1 DEGRADED</span>
+              <span className="text-[9px] text-red-300 font-semibold">UK-SOUTH-1 DEGRADED</span>
             </div>
           </div>
         </div>
@@ -333,7 +333,7 @@ function DevinDesktopInvestigate() {
         <div className={`bg-red-600 px-4 py-2 flex items-center gap-2 transition-opacity duration-500 ${browserLoaded ? "opacity-100" : "opacity-0"}`}>
           <AlertTriangle size={12} className="text-white flex-shrink-0" />
           <span className="text-[10px] sm:text-xs text-white font-semibold">
-            CRITICAL: Telemetry ingestion failure — 2,400 connected monitors affected — EMEA region telemetry service unresponsive
+            CRITICAL: Payment processing failure — 2,400 active payment channels affected — UK region payment service unresponsive
           </span>
         </div>
 
@@ -342,8 +342,8 @@ function DevinDesktopInvestigate() {
           {/* Stats row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
-              { label: "Connected Monitors", value: "2,400", sub: "EMEA Region", color: "text-gray-800", bg: "bg-white" },
-              { label: "Ingestion Failures", value: "312", sub: "Last 15 min", color: "text-red-600", bg: "bg-red-50 border-red-200" },
+              { label: "Active Channels", value: "2,400", sub: "UK Region", color: "text-gray-800", bg: "bg-white" },
+              { label: "Transaction Failures", value: "312", sub: "Last 15 min", color: "text-red-600", bg: "bg-red-50 border-red-200" },
               { label: "Avg Latency", value: "12.4s", sub: "↑ 275x normal", color: "text-amber-600", bg: "bg-amber-50 border-amber-200" },
               { label: "Connection Pool", value: "5/5", sub: "EXHAUSTED", color: "text-red-600", bg: "bg-red-50 border-red-200" },
             ].map((stat) => (
@@ -386,8 +386,8 @@ function DevinDesktopInvestigate() {
         <div className="text-[10px] sm:text-xs leading-relaxed">
           <span className="text-devin-purple font-semibold">Devin: </span>
           <span className="text-gray-400">
-            Opened IntelliVue admin dashboard in browser. Confirmed: UI shows 312 ingestion failures across EMEA region.
-            Connection pool reads 5/5 (exhausted). Latency spike visible at 12.4s avg. This corroborates the terminal findings — the UI is completely degraded for hospital ICU staff.
+            Opened PaymentHub admin dashboard in browser. Confirmed: UI shows 312 transaction failures across UK region.
+            Connection pool reads 5/5 (exhausted). Latency spike visible at 12.4s avg. This corroborates the terminal findings — the UI is completely degraded for branch operations teams.
           </span>
         </div>
       </div>
@@ -428,12 +428,12 @@ function SplunkPanel() {
           <div className="w-3 h-3 rounded-full bg-green-500" />
         </div>
         <div className="flex-1 bg-[#0f0f1e] rounded px-3 py-1 text-xs text-gray-300 font-mono">
-          splunk.philips.com/en-US/app/search/Gn4w2kF8...
+          splunk.lloyds.com/en-US/app/search/Gn4w2kF8...
         </div>
       </div>
       <div className="bg-[#0f0f1e] px-4 py-2 flex items-center gap-3 text-xs text-gray-400 border-b border-gray-800">
         <Search size={12} className="text-sumo-orange" />
-        <code className="text-sumo-orange">_sourceCategory=prod/intellivue-telemetry/eu-west-1 | where status_code &gt;= 500</code>
+        <code className="text-sumo-orange">_sourceCategory=prod/payments-gateway/uk-south-1 | where status_code &gt;= 500</code>
       </div>
       <div className="p-5">
         <div className="flex items-center justify-between mb-4 text-xs text-gray-500">
@@ -488,7 +488,7 @@ function SNOWUpdated() {
           <div className="w-3 h-3 rounded-full bg-green-500" />
         </div>
         <div className="flex-1 bg-[#1a2b2d] rounded px-3 py-1 text-xs text-gray-300 font-mono truncate">
-          philips.service-now.com/incident.do?sys_id=INC0041892
+          lloyds.service-now.com/incident.do?sys_id=INC0041892
         </div>
       </div>
       <div className="bg-gray-50 border-b px-3 sm:px-5 py-3 flex flex-wrap items-center gap-2">
@@ -514,9 +514,9 @@ function SNOWUpdated() {
             Work Notes — Root Cause Analysis (posted by Devin AI)
           </label>
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 space-y-3 text-xs text-gray-700 leading-relaxed">
-            <div><span className="font-bold text-gray-900">Root Cause:</span> Connection pool exhaustion in IntelliVue EMEA telemetry service caused by misconfigured <code className="bg-amber-100 px-1 rounded">max_pool_size</code> parameter reduced from 50 to 5 in deploy v2.14.3 (PR #4721).</div>
+            <div><span className="font-bold text-gray-900">Root Cause:</span> Connection pool exhaustion in PaymentHub UK payment service caused by misconfigured <code className="bg-amber-100 px-1 rounded">max_pool_size</code> parameter reduced from 50 to 5 in deploy v2.14.3 (PR #4721).</div>
             <div><span className="font-bold text-gray-900">Evidence:</span> Splunk error spike at 14:30 UTC correlates with deploy at 14:28 UTC. Error: <code className="bg-amber-100 px-1 rounded">ConnectionPoolExhausted</code>. Peak: 891 errors/5min at 14:40 UTC.</div>
-            <div><span className="font-bold text-gray-900">Impact:</span> ~2,400 connected patient monitors unable to stream telemetry data for 17 minutes.</div>
+            <div><span className="font-bold text-gray-900">Impact:</span> ~2,400 connected payment channels unable to stream transaction data for 17 minutes.</div>
             <div><span className="font-bold text-gray-900">Remediation:</span> Immediate rollback to v2.14.2 recommended. Hotfix PR #4721 submitted to correct pool size.</div>
             <div><span className="font-bold text-gray-900">Investigation Time:</span> 4 minutes 32 seconds (autonomous).</div>
           </div>
@@ -540,7 +540,7 @@ function SNOWUpdated() {
           <Layers size={14} className="text-blue-500 mt-0.5 flex-shrink-0" />
           <div className="text-xs">
             <div className="font-bold text-blue-700">Change Request Auto-Created</div>
-            <div className="text-blue-600 mt-0.5">CHG0012456 — Rollback IntelliVue EMEA telemetry to v2.14.2. Status: Awaiting Approval.</div>
+            <div className="text-blue-600 mt-0.5">CHG0012456 — Rollback PaymentHub UK payments service to v2.14.2. Status: Awaiting Approval.</div>
           </div>
         </div>
       </div>
@@ -562,12 +562,12 @@ function DevinDesktopVerify() {
   }, []);
 
   const TRIAL_ROWS_OK = [
-    { id: "CT-EU-0847", site: "Berlin Charité", status: "SYNCED", time: "14:52 UTC", latency: "42ms" },
-    { id: "CT-EU-1203", site: "Paris Hôpital Necker", status: "SYNCED", time: "14:52 UTC", latency: "38ms" },
-    { id: "CT-EU-0519", site: "London Royal Free", status: "SYNCED", time: "14:51 UTC", latency: "41ms" },
-    { id: "CT-EU-0982", site: "Amsterdam UMC", status: "SYNCED", time: "14:51 UTC", latency: "36ms" },
-    { id: "CT-EU-0661", site: "Madrid La Paz", status: "SYNCED", time: "14:51 UTC", latency: "44ms" },
-    { id: "CT-EU-0314", site: "Milano San Raffaele", status: "SYNCING", time: "14:52 UTC", latency: "—" },
+    { id: "PG-UK-0847", site: "London Canary Wharf", status: "SYNCED", time: "14:52 UTC", latency: "42ms" },
+    { id: "PG-UK-1203", site: "Edinburgh HQ", status: "SYNCED", time: "14:52 UTC", latency: "38ms" },
+    { id: "PG-UK-0519", site: "Bristol Temple Quay", status: "SYNCED", time: "14:51 UTC", latency: "41ms" },
+    { id: "PG-UK-0982", site: "Manchester Spinningfields", status: "SYNCED", time: "14:51 UTC", latency: "36ms" },
+    { id: "PG-UK-0661", site: "Birmingham Colmore Row", status: "SYNCED", time: "14:51 UTC", latency: "44ms" },
+    { id: "PG-UK-0314", site: "Leeds City Square", status: "SYNCING", time: "14:52 UTC", latency: "—" },
   ];
 
   return (
@@ -595,7 +595,7 @@ function DevinDesktopVerify() {
           </div>
           <div className="flex-1 bg-white rounded px-3 py-1 text-[10px] sm:text-xs text-gray-500 font-mono border flex items-center gap-2">
             <Shield size={10} className="text-green-600 flex-shrink-0" />
-            <span className="truncate">https://intellivue-telemetry.philips.com/admin/sync-dashboard</span>
+            <span className="truncate">https://payments-gateway.lloyds.com/admin/sync-dashboard</span>
           </div>
           <RefreshCw size={12} className={`text-gray-400 ${syncAnimating ? "" : "animate-spin"}`} />
         </div>
@@ -607,15 +607,15 @@ function DevinDesktopVerify() {
               <Database size={14} className="text-white" />
             </div>
             <div>
-              <div className="text-white text-xs font-bold">IntelliVue</div>
-              <div className="text-white/50 text-[9px]">Telemetry Dashboard</div>
+              <div className="text-white text-xs font-bold">PaymentHub</div>
+              <div className="text-white/50 text-[9px]">Payments Dashboard</div>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className={`flex items-center gap-1.5 px-2 py-1 rounded transition-all duration-700 ${browserLoaded ? "bg-green-500/20 border border-green-500/40" : "bg-yellow-500/20 border border-yellow-500/40"}`}>
               <Wifi size={10} className={browserLoaded ? "text-green-400" : "text-yellow-400"} />
               <span className={`text-[9px] font-semibold ${browserLoaded ? "text-green-300" : "text-yellow-300"}`}>
-                {browserLoaded ? "EU-WEST-1 OPERATIONAL" : "EU-WEST-1 RECOVERING..."}
+                {browserLoaded ? "UK-SOUTH-1 OPERATIONAL" : "UK-SOUTH-1 RECOVERING..."}
               </span>
             </div>
           </div>
@@ -625,7 +625,7 @@ function DevinDesktopVerify() {
         <div className={`bg-green-600 px-4 py-2 flex items-center gap-2 transition-opacity duration-500 ${browserLoaded ? "opacity-100" : "opacity-0"}`}>
           <CheckCircle2 size={12} className="text-white flex-shrink-0" />
           <span className="text-[10px] sm:text-xs text-white font-semibold">
-            RECOVERED: Rollback to v2.14.2 complete — telemetry services restored — all EMEA monitors reconnected
+            RECOVERED: Rollback to v2.14.2 complete — payment services restored — all UK channels reconnected
           </span>
         </div>
 
@@ -634,8 +634,8 @@ function DevinDesktopVerify() {
           {/* Stats row — all green */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
-              { label: "Connected Monitors", value: "2,400", sub: "EMEA Region", color: "text-gray-800", bg: "bg-white" },
-              { label: "Streaming OK", value: "2,388", sub: "12 reconnecting", color: "text-green-600", bg: "bg-green-50 border-green-200" },
+              { label: "Active Channels", value: "2,400", sub: "UK Region", color: "text-gray-800", bg: "bg-white" },
+              { label: "Processing OK", value: "2,388", sub: "12 reconnecting", color: "text-green-600", bg: "bg-green-50 border-green-200" },
               { label: "Avg Latency", value: "41ms", sub: "↓ Normal range", color: "text-green-600", bg: "bg-green-50 border-green-200" },
               { label: "Connection Pool", value: "12/50", sub: "HEALTHY", color: "text-green-600", bg: "bg-green-50 border-green-200" },
             ].map((stat) => (
@@ -651,7 +651,7 @@ function DevinDesktopVerify() {
           <div className="bg-white rounded-lg border overflow-hidden">
             <div className="px-3 py-2 bg-gray-50 border-b flex items-center justify-between">
               <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wider">Recent Sync Operations</span>
-              <span className="text-[9px] text-green-500 font-semibold">All 340 trials syncing</span>
+              <span className="text-[9px] text-green-500 font-semibold">All 340 channels active</span>
             </div>
             <div className="divide-y">
               {TRIAL_ROWS_OK.map((row, i) => (
@@ -682,8 +682,8 @@ function DevinDesktopVerify() {
         <div className="text-[10px] sm:text-xs leading-relaxed">
           <span className="text-devin-purple font-semibold">Devin: </span>
           <span className="text-gray-400">
-            Post-rollback verification complete. IntelliVue dashboard now shows 2,388/2,400 monitors streaming successfully (12 still reconnecting).
-            Connection pool healthy at 12/50. Latency back to normal at 41ms avg. UI is fully operational for hospital ICU staff.
+            Post-rollback verification complete. PaymentHub dashboard now shows 2,388/2,400 channels processing successfully (12 still reconnecting).
+            Connection pool healthy at 12/50. Latency back to normal at 41ms avg. UI is fully operational for branch operations teams.
             Confirming fix in ServiceNow and attaching verification screenshot.
           </span>
         </div>
@@ -714,22 +714,22 @@ function DevinRecording() {
         </div>
       </div>
       <div className="p-3 sm:p-4 h-[300px] sm:h-[360px] font-mono text-[10px] sm:text-xs text-gray-300 space-y-1 overflow-hidden">
-        <div className="text-green-400">$ kubectl get pods -n intellivue-telemetry-eu</div>
+        <div className="text-green-400">$ kubectl get pods -n payments-gateway-eu</div>
         <div className="text-gray-400">NAME                              READY   STATUS    RESTARTS</div>
-        <div className="text-gray-400">intellivue-telemetry-sync-7b9f4c6d8-x2kl4   1/1     Running   0</div>
-        <div className="text-gray-400">intellivue-telemetry-sync-7b9f4c6d8-m9p3j   1/1     Running   0</div>
-        <div className="text-gray-400">intellivue-telemetry-sync-7b9f4c6d8-h5w8n   1/1     Running   3</div>
-        <div className="text-gray-400">intellivue-telemetry-sync-7b9f4c6d8-q1r6t   1/1     Running   2</div>
-        <div className="text-gray-400">intellivue-telemetry-sync-7b9f4c6d8-a4v7y   1/1     Running   1</div>
-        <div className="text-gray-400">intellivue-telemetry-sync-7b9f4c6d8-c8d2f   1/1     Running   4</div>
-        <div className="mt-2 text-green-400">$ kubectl logs intellivue-telemetry-sync-7b9f4c6d8-h5w8n --tail=5</div>
+        <div className="text-gray-400">payments-gateway-sync-7b9f4c6d8-x2kl4   1/1     Running   0</div>
+        <div className="text-gray-400">payments-gateway-sync-7b9f4c6d8-m9p3j   1/1     Running   0</div>
+        <div className="text-gray-400">payments-gateway-sync-7b9f4c6d8-h5w8n   1/1     Running   3</div>
+        <div className="text-gray-400">payments-gateway-sync-7b9f4c6d8-q1r6t   1/1     Running   2</div>
+        <div className="text-gray-400">payments-gateway-sync-7b9f4c6d8-a4v7y   1/1     Running   1</div>
+        <div className="text-gray-400">payments-gateway-sync-7b9f4c6d8-c8d2f   1/1     Running   4</div>
+        <div className="mt-2 text-green-400">$ kubectl logs payments-gateway-sync-7b9f4c6d8-h5w8n --tail=5</div>
         <div className="text-red-400">ERROR 14:35:12Z ConnectionPoolExhausted: max connections (5) reached</div>
         <div className="text-red-400">ERROR 14:35:12Z Failed to acquire connection within 30000ms</div>
-        <div className="text-red-400">ERROR 14:35:13Z TelemetryService: ingestion timed out for monitor MX800-EU-0847</div>
-        <div className="text-yellow-400">WARN  14:35:13Z Circuit breaker OPEN for eu-west-1-primary</div>
+        <div className="text-red-400">ERROR 14:35:13Z PaymentService: transaction timed out for channel TXN-UK-0847</div>
+        <div className="text-yellow-400">WARN  14:35:13Z Circuit breaker OPEN for uk-south-1-primary</div>
         <div className="text-red-400">ERROR 14:35:14Z ConnectionPoolExhausted: max connections (5) reached</div>
         <div className="mt-2 text-green-400">$ git log --oneline -3 origin/main</div>
-        <div className="text-gray-400">a3f7b21 feat: optimize connection pool for EU region</div>
+        <div className="text-gray-400">a3f7b21 feat: optimize connection pool for UK region</div>
         <div className="text-gray-400">e8c4d15 fix: update retry logic for sync timeouts</div>
         <div className="text-gray-400">b2a9f03 chore: bump dependencies</div>
         <div className="mt-2 text-green-400">$ git diff e8c4d15..a3f7b21 -- config/pool.yml</div>
@@ -777,7 +777,7 @@ function TeamsPost() {
       </div>
       <div className="p-5">
         <div className="flex gap-3">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-devin-purple to-philips-accent flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-devin-purple to-lloyds-accent flex items-center justify-center flex-shrink-0">
             <Bot size={18} className="text-white" />
           </div>
           <div className="flex-1">
@@ -814,7 +814,7 @@ function TeamsPost() {
                 <div className="border-t pt-3">
                   <div className="text-gray-400 text-[10px] uppercase mb-1">Root Cause</div>
                   <div className="text-gray-800 leading-relaxed">
-                    Connection pool exhaustion in IntelliVue EMEA telemetry service. Deploy v2.14.3 (PR #4721) misconfigured <code className="bg-gray-100 px-1 rounded">max_pool_size</code> from 50 → 5.
+                    Connection pool exhaustion in PaymentHub UK payment service. Deploy v2.14.3 (PR #4721) misconfigured <code className="bg-gray-100 px-1 rounded">max_pool_size</code> from 50 → 5.
                   </div>
                 </div>
                 <div className="border-t pt-3">
@@ -884,7 +884,7 @@ export default function LiveDemoSection() {
   const Panel = started ? PANELS[STEPS[step].id] : null;
 
   return (
-    <section id="demo" className="relative py-28 bg-philips-navy overflow-hidden">
+    <section id="demo" className="relative py-28 bg-lloyds-navy overflow-hidden">
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{
@@ -902,7 +902,7 @@ export default function LiveDemoSection() {
           className="text-center mb-12"
         >
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 mb-4">
-            <Play size={14} className="text-philips-accent" />
+            <Play size={14} className="text-lloyds-accent" />
             <span className="text-sm font-medium text-white/80">Interactive Demo</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
@@ -933,7 +933,7 @@ export default function LiveDemoSection() {
                 >
                   <StepIcon size={14} />
                   <span className="hidden sm:inline">{s.label}</span>
-                  {idx < step && <CheckCircle2 size={12} className="text-philips-teal" />}
+                  {idx < step && <CheckCircle2 size={12} className="text-lloyds-teal" />}
                 </button>
               );
             })}
@@ -985,14 +985,14 @@ export default function LiveDemoSection() {
                 {step < STEPS.length - 1 ? (
                   <button
                     onClick={goNext}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-philips-accent text-white text-sm font-semibold hover:bg-philips-blue transition-colors cursor-pointer"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-lloyds-accent text-white text-sm font-semibold hover:bg-lloyds-blue transition-colors cursor-pointer"
                   >
                     Next <ChevronRight size={16} />
                   </button>
                 ) : (
                   <button
                     onClick={() => setStep(-1)}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-philips-teal text-white text-sm font-semibold hover:bg-philips-blue transition-colors cursor-pointer"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-lloyds-teal text-white text-sm font-semibold hover:bg-lloyds-blue transition-colors cursor-pointer"
                   >
                     Replay Demo
                   </button>

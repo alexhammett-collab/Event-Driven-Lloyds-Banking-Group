@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Phillips × Devin | Autonomous Incident Resolution",
-  description: "See how Devin by Cognition transforms L3 incident management for Phillips — from ServiceNow trigger to autonomous root-cause analysis, Splunk signal correlation, and MS Teams reporting.",
+  title: "Lloyds Banking Group × Devin | Autonomous Incident Resolution",
+  description: "See how Devin by Cognition transforms L3 incident management for Lloyds Banking Group — from ServiceNow trigger to autonomous root-cause analysis, Splunk signal correlation, and MS Teams reporting.",
 };
 
 export default function RootLayout({

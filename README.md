@@ -1,3 +1,7 @@
+# Event Driven Lloyds Banking Group
+
+Demonstration prototype showcasing the integration concept between Devin AI and Lloyds Banking Group's ServiceNow workflow — autonomous L3 incident resolution, Splunk signal correlation, and MS Teams reporting.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

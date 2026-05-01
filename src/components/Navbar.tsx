@@ -25,7 +25,7 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-xl shadow-lg shadow-philips-blue/5"
+          ? "bg-white/90 backdrop-blur-xl shadow-lg shadow-lloyds-blue/5"
           : "bg-transparent"
       }`}
     >
@@ -35,15 +35,17 @@ export default function Navbar() {
           <a href="#" className="flex items-center gap-3">
             <div className="flex items-center">
               <img
-                src={scrolled ? "/philips-logo.svg" : "/philips-logo-white.svg"}
-                alt="Phillips"
-                className="h-12 w-auto transition-opacity"
+                src="/lloyds-logo.png"
+                alt="Lloyds Banking Group"
+                className={`h-10 w-auto transition-all ${
+                  scrolled ? "" : "brightness-0 invert"
+                }`}
               />
             </div>
             <span
               className={`text-xs font-medium px-2 py-0.5 rounded-full transition-colors ${
                 scrolled
-                  ? "bg-philips-light text-philips-blue"
+                  ? "bg-lloyds-light text-lloyds-blue"
                   : "bg-white/15 text-white/80"
               }`}
             >
@@ -57,8 +59,8 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-philips-accent ${
-                  scrolled ? "text-philips-slate" : "text-white/80"
+                className={`text-sm font-medium transition-colors hover:text-lloyds-accent ${
+                  scrolled ? "text-lloyds-slate" : "text-white/80"
                 }`}
               >
                 {link.label}
@@ -66,7 +68,7 @@ export default function Navbar() {
             ))}
             <a
               href="#contact"
-              className="rounded-full bg-philips-blue px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-philips-dark hover:shadow-lg hover:shadow-philips-blue/25"
+              className="rounded-full bg-lloyds-blue px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-lloyds-dark hover:shadow-lg hover:shadow-lloyds-blue/25"
             >
               Request Demo
             </a>
@@ -78,9 +80,9 @@ export default function Navbar() {
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? (
-              <X className={scrolled ? "text-philips-dark" : "text-white"} size={24} />
+              <X className={scrolled ? "text-lloyds-dark" : "text-white"} size={24} />
             ) : (
-              <Menu className={scrolled ? "text-philips-dark" : "text-white"} size={24} />
+              <Menu className={scrolled ? "text-lloyds-dark" : "text-white"} size={24} />
             )}
           </button>
         </div>
@@ -88,21 +90,21 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-philips-blue/10 shadow-xl">
+        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-lloyds-blue/10 shadow-xl">
           <div className="px-6 py-4 space-y-3">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium text-philips-slate hover:text-philips-blue transition-colors py-2"
+                className="block text-sm font-medium text-lloyds-slate hover:text-lloyds-blue transition-colors py-2"
               >
                 {link.label}
               </a>
             ))}
             <a
               href="#contact"
-              className="block rounded-full bg-philips-blue px-5 py-2.5 text-sm font-semibold text-white text-center mt-3"
+              className="block rounded-full bg-lloyds-blue px-5 py-2.5 text-sm font-semibold text-white text-center mt-3"
             >
               Request Demo
             </a>

@@ -3,13 +3,13 @@
 @theme inline {
   --color-background: #ffffff;
   --color-foreground: #0f172a;
-  --color-philips-blue: #0066CC;
-  --color-philips-dark: #003A82;
-  --color-philips-light: #E8F0FE;
-  --color-philips-accent: #00B8F1;
-  --color-philips-teal: #00B4AA;
-  --color-philips-navy: #0A1628;
-  --color-philips-slate: #1E293B;
+  --color-lloyds-blue: #006A4D;
+  --color-lloyds-dark: #024731;
+  --color-lloyds-light: #E8F5EE;
+  --color-lloyds-accent: #43B02A;
+  --color-lloyds-teal: #009A44;
+  --color-lloyds-navy: #0D1F17;
+  --color-lloyds-slate: #1A2E23;
   --color-devin-purple: #7C3AED;
   --color-devin-violet: #5B21B6;
   --color-snow-green: #10B981;
@@ -35,8 +35,8 @@ body {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(0, 102, 204, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(0, 102, 204, 0.6); }
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 106, 77, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 106, 77, 0.6); }
 }
 
 @keyframes slide-in-left {
@@ -81,7 +81,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #0066CC, #00B8F1, #7C3AED);
+  background: linear-gradient(135deg, #006A4D, #43B02A, #009A44);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -90,24 +90,24 @@ body {
 .glass-card {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 102, 204, 0.1);
+  border: 1px solid rgba(0, 106, 77, 0.1);
 }
 
 .dark-glass-card {
-  background: rgba(10, 22, 40, 0.8);
+  background: rgba(13, 31, 23, 0.8);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 184, 241, 0.15);
+  border: 1px solid rgba(67, 176, 42, 0.15);
 }
 
 .hero-gradient {
-  background: linear-gradient(135deg, #0A1628 0%, #003A82 40%, #0066CC 70%, #00B8F1 100%);
+  background: linear-gradient(135deg, #0D1F17 0%, #024731 40%, #006A4D 70%, #43B02A 100%);
 }
 
 .mesh-gradient {
   background:
-    radial-gradient(at 20% 80%, rgba(0, 102, 204, 0.15) 0%, transparent 50%),
-    radial-gradient(at 80% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(0, 184, 241, 0.08) 0%, transparent 70%);
+    radial-gradient(at 20% 80%, rgba(0, 106, 77, 0.15) 0%, transparent 50%),
+    radial-gradient(at 80% 20%, rgba(0, 154, 68, 0.1) 0%, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(67, 176, 42, 0.08) 0%, transparent 70%);
 }
 
 .terminal-bg {

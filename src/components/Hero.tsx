@@ -16,7 +16,7 @@ const floatingIcons = [
   { icon: AlertTriangle, label: "ServiceNow", color: "text-snow-green", delay: 0 },
   { icon: Bot, label: "Devin AI", color: "text-devin-purple", delay: 0.5 },
   { icon: BarChart3, label: "Splunk", color: "text-sumo-orange", delay: 1.0 },
-  { icon: FileCheck, label: "Documentation", color: "text-philips-accent", delay: 1.5 },
+  { icon: FileCheck, label: "Documentation", color: "text-lloyds-accent", delay: 1.5 },
   { icon: Video, label: "Recording", color: "text-red-400", delay: 2.0 },
   { icon: MessageSquare, label: "MS Teams", color: "text-teams-purple", delay: 2.5 },
 ];
@@ -69,7 +69,7 @@ export default function Hero() {
               transition={{ duration: 0.6 }}
               className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 mb-6"
             >
-              <Zap size={14} className="text-philips-accent" />
+              <Zap size={14} className="text-lloyds-accent" />
               <span className="text-white/80 text-sm font-medium">
                 Autonomous L3 Incident Resolution
               </span>
@@ -82,7 +82,7 @@ export default function Hero() {
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight"
             >
               From incident to{" "}
-              <span className="bg-gradient-to-r from-philips-accent via-philips-teal to-devin-purple bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-lloyds-accent via-lloyds-teal to-devin-purple bg-clip-text text-transparent">
                 resolution
               </span>
               <br />
@@ -95,7 +95,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.25 }}
               className="mt-6 text-lg text-white/70 max-w-lg leading-relaxed"
             >
-              Devin by Cognition plugs directly into Phillips&apos;s ServiceNow
+              Devin by Cognition plugs directly into Lloyds Banking Group&apos;s ServiceNow
               workflow — performing autonomous root-cause investigation, pulling
               Splunk signals, documenting findings, recording video evidence,
               and posting to MS&nbsp;Teams — all without human intervention.
@@ -109,7 +109,7 @@ export default function Hero() {
             >
               <a
                 href="#workflow"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-philips-dark transition-all hover:shadow-xl hover:shadow-white/20 hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-lloyds-dark transition-all hover:shadow-xl hover:shadow-white/20 hover:scale-105"
               >
                 See How It Works
                 <ArrowRight size={16} />
@@ -136,7 +136,7 @@ export default function Hero() {
               <motion.div
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="w-40 h-40 rounded-full bg-gradient-to-br from-devin-purple to-philips-accent flex items-center justify-center shadow-2xl shadow-devin-purple/30"
+                className="w-40 h-40 rounded-full bg-gradient-to-br from-devin-purple to-lloyds-accent flex items-center justify-center shadow-2xl shadow-devin-purple/30"
               >
                 <div className="text-center">
                   <Bot size={40} className="text-white mx-auto" />
